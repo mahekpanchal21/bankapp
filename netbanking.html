@@ -1,0 +1,121 @@
+<html>
+    
+    <head> 
+        <title> My first webpage</title> 
+    <style>
+        body{
+            background-image:url("b3.jpeg");
+        }
+
+        .container{
+            padding:20px 50px;
+        }
+
+        .row{
+            display:flex;
+            justify-content:center;
+            margin-top: 20px;
+        }
+
+        #amount{
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+      
+       .buttons{
+        justify-content: space-around;
+       }
+       .btn{
+        width: auto;
+        background-color: cornflowerblue;
+        border: 1px solid transparent;
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        border-radius: .45rem;
+        font-weight:400;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor:pointer;
+       }
+    
+
+    </style>
+</head>
+<body>
+
+    <script>
+
+        var credit_button = document.getElementById("credit");
+        var debit_button = document.getElementById("debit");
+
+        credit_button.addEventListener('click', function(){
+     var current_balance_el = document.getElementById('balance');
+     var entered_amount_el = document.getElementById("amount").value;
+     var message_el = document.getElementById('message');
+     var account_balance = parseInt(current_balance_el.innerText) + parseInt(entered_amount_el);
+     if(!entered_amount_el){
+        message_el.innerText = "Please enter amount.";
+        message_el.style.color = "#ff0000";}
+    
+
+    else{
+        if(parseInt(entered_amount_el) > 0 ){
+            current_balance_el.innerText = parseInt(account_balance);
+            message_el.innerText = "";}
+    else{
+        message_el.innerText = "Please enter amount greater than 0";
+        message_el.style.color = "#ff0000";}}
+        entered_amount_el.value = "0";});
+
+
+     debit_button.addEventListener('click', function()){
+        var current_balance_el = document.getElementById('balance');
+        var entered_amount_el = document.getElementById("amount").value;
+        var message_el = document.getElementById('message');
+        var account_balance = parseInt(current_balance_el.innerText) - parseInt(entered_amount_el);   
+
+
+        if(!entered_amount_el){
+            message_el.innerText = "Please enter amount.";
+            message_el.style.color = "#ff0000";}
+
+    else if(parseInt(entered_amount_el) > parseInt(current_balance_el.innerText)){
+        message_el.innerText = "You don't have balance.Please enter lesser amount.";
+        message_el.style.color = "#ff0000";}
+
+        else{
+            current_balance_el.innerText = parseInt(account_balance);
+            message_el.innerText = "";}
+            entered_amount_el.value = "0";});
+    
+
+</script>
+
+    <h1>The Banking App</h1>
+
+    <div class="container">
+        <div class="row">
+       </div>
+    <div class="row">
+        <label> Enter Transaction Amount</label>
+        <input type="number" id="amount">
+    </div>
+
+    <div class="row buttons">
+        <button id="credit" class="btn">Credit</button>
+        <button id="debit" class="btn">Debit</button>
+    </div>
+
+    <div class="row">
+        <label>Your account Balance is : Rs.</label>
+        <label id="message"></label>
+    </div>
+
+    <div class="row">
+        <label id="message"></label>
+    </div>
+    </div>
+</body>
+</html>
